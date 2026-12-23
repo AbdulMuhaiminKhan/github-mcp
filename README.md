@@ -21,7 +21,7 @@ held-out questions it was never tuned on.** An ablation shows where those 32 poi
 Every miss left in v2 is the model asking for something the API doesn't offer: merged PRs, sorting by
 stars, or closed issues from the open-issues tool. Better wording can't fix those. The next step is to support them in the schema.
 
-**[Explore every question in the results dashboard →](https://abdulmuhaiminkhan.github.io/github-mcp/)**
+**[See what the model did with every question](https://abdulmuhaiminkhan.github.io/github-mcp/)**
 
 ![Outcome shares per configuration](docs/results.png)
 
@@ -43,7 +43,7 @@ stars, or closed issues from the open-issues tool. Better wording can't fix thos
 - **An automatic description optimizer** that rewrites descriptions from failures and keeps a change
   only if held-out accuracy doesn't drop.
 - **A harness that benchmarks any MCP server**, not just this one ([examples/](examples/)).
-- **A results dashboard** ([docs/](docs/index.html)) with every question, call and error from the runs.
+- **A results page** ([docs/](docs/index.html)) showing every question before and after.
 - **Tests and CI** on Python 3.10–3.13 (ruff, mypy, pytest, and an oracle check that the harness
   scores 100% when the right call is made).
 
