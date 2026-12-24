@@ -21,7 +21,7 @@ held-out questions it was never tuned on.** An ablation shows where those 32 poi
 Every miss left in v2 is the model asking for something the API doesn't offer: merged PRs, sorting by
 stars, or closed issues from the open-issues tool. Better wording can't fix those. The next step is to support them in the schema.
 
-**[See what the model did with every question](https://abdulmuhaiminkhan.github.io/github-mcp/)**
+**[Use the six tools on any public project, and see what the model did with every question](https://abdulmuhaiminkhan.github.io/github-mcp/)**
 
 ![Outcome shares per configuration](docs/results.png)
 

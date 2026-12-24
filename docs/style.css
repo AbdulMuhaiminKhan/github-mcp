@@ -12,6 +12,7 @@
   --green: #11643f;
   --head: Podkova, Rockwell, serif;
   --text: Hanken, system-ui, sans-serif;
+  --code: ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -32,6 +33,42 @@ code { font: inherit; font-weight: 700; }
 
 /* the painted pegboard */
 .bench { background: radial-gradient(circle at 50% 50%, var(--hole) 0 3px, transparent 3.6px) 0 0 / 30px 30px var(--mint); padding: 2rem 0 3rem; }
+/* the tools themselves: tags on the board, pick one and run it */
+.tools { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; }
+.tools li { display: grid; }
+.tools .tag { font: 400 1rem/1.35 var(--text); color: var(--brown); text-align: left; border: 0; min-height: 9.5rem; padding: 1.7rem .9rem .9rem; display: flex; flex-direction: column; gap: .35rem; cursor: pointer; }
+.tools .tag b { font-size: 1.3125rem; }
+.tools .tag:hover { transform: rotate(-1deg); }
+.tools .tag[aria-pressed="true"] { background: var(--brown); color: var(--tag); transform: rotate(-1.6deg) translateY(.35rem); }
+.desk { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); margin-top: 1.75rem; background: var(--tag); border-radius: 4px; overflow: hidden; }
+#call { background: var(--brown); color: var(--tag); padding: 1.5rem; }
+#fields { display: grid; gap: 1rem; }
+#fields span { display: block; font-weight: 700; margin-bottom: .3rem; }
+input { width: 100%; font: 600 1.0625rem/1.3 var(--text); color: var(--brown); background: var(--tag); border: 2px solid var(--tag); border-radius: 4px; padding: .65rem .7rem; }
+input::placeholder { color: var(--brown-soft); opacity: 1; font-weight: 400; }
+#call select { font-size: 1.125rem; padding: .65rem .8rem; min-height: 0; border-color: var(--tag); }
+#call :focus-visible { outline-color: var(--mint); }
+.go { width: 100%; margin-top: 1.25rem; font: 800 1.1875rem/1.2 var(--text); color: var(--brown); background: var(--mint); border: 0; border-radius: 4px; padding: .95rem 1rem; cursor: pointer; }
+.go:hover { background: var(--mint-pale); }
+.go:active { transform: translateY(1px); }
+.answer { padding: 1.5rem 1.75rem 1.75rem; min-height: 29rem; min-width: 0; }
+.answer.old #view { opacity: .4; }
+.answer h2 { font-size: 2rem; overflow-wrap: anywhere; }
+.answer p { margin-top: .8rem; max-width: 60ch; }
+.rows { list-style: none; margin: .9rem 0 0; padding: 0; }
+.rows li { padding: .7rem 0; border-top: 2px solid var(--mint-pale); }
+.rows a { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.rows span { display: block; font-size: 1rem; color: var(--brown-soft); white-space: pre-line; overflow-wrap: anywhere; }
+.facts { margin: 1rem 0 0; }
+.facts div { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); padding: .55rem 0; border-color: var(--mint-pale); }
+.facts dt { font: 400 1.0625rem/1.4 var(--text); color: var(--brown-soft); }
+.facts dd { font-weight: 700; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; font-weight: 700; }
+pre { font: 400 .875rem/1.5 var(--code); background: var(--mint-pale); border-radius: 4px; padding: 1rem; margin: .7rem 0 0; max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.note { padding-block: 3.5rem 0; }
+.intro { padding-top: 5rem; }
+
 .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; }
 .ask { flex: 1 1 30rem; min-width: 0; }
 .ask label { display: inline-block; font-weight: 800; background: var(--mint); padding: 0 .5rem .2rem 0; }
@@ -70,12 +107,19 @@ dl div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.25r
 dt { font: 700 1.375rem/1.25 var(--head); }
 footer { padding: 5rem 0 3rem; }
 
+@media (max-width: 1080px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tools .tag { min-height: 8rem; } }
 @media (max-width: 820px) {
+  .desk { grid-template-columns: minmax(0, 1fr); }
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem .8rem; }
   .why { grid-template-columns: minmax(0, 1fr); padding-top: 3.5rem; }
   .squares { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .3rem; }
 }
 @media (max-width: 560px) {
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools .tag span { display: none; }
+  .tools .tag { min-height: 5.5rem; }
+  .tools .tag b { font-size: 1.1875rem; }
+  .desk #call, .answer { padding: 1.1rem; }
   .tag { padding: 1.7rem .8rem .8rem; min-height: 7rem; }
   .tag b { font-size: 1.2rem; }
   .tag p { font-size: .9375rem; }
