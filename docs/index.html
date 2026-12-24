@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub MCP server: same tools, better labels</title>
-<meta name="description" content="A small AI model had six tools for looking things up on GitHub and kept misusing them. See what changed when I rewrote their labels.">
-<meta property="og:title" content="Same tools, better labels">
-<meta property="og:description" content="How a small AI model went from 38 to 57 right answers out of 60.">
+<title>GitHub MCP server: six ways to ask GitHub</title>
+<meta name="description" content="Six read-only tools that let an AI look things up on GitHub. Use them yourself on any public project.">
+<meta property="og:title" content="Six ways to ask GitHub">
+<meta property="og:description" content="Read-only tools for AI assistants. Use them yourself on any public project.">
 <meta property="og:image" content="https://abdulmuhaiminkhan.github.io/github-mcp/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a9dcc6">
@@ -16,11 +16,39 @@
 <body>
 <header class="wrap">
   <div class="top"><a class="name" href="./">GitHub MCP server</a><a href="https://github.com/AbdulMuhaiminKhan/github-mcp">Code on GitHub</a></div>
-  <h1>Same tools, better labels</h1>
-  <p class="lead">I gave a small AI model six tools for looking things up on GitHub. It kept misusing them, so I rewrote what the labels say.</p>
+  <h1>Six ways to ask GitHub</h1>
+  <p class="lead">I built these tools so an AI can look things up on GitHub. Here you can use them yourself, on any public project.</p>
 </header>
 
 <main>
+  <section class="bench live" aria-label="Use the tools">
+    <div class="wrap">
+      <ul class="tools" id="tools"></ul>
+      <div class="desk">
+        <form id="call"><div id="fields"></div><button class="go" type="submit">Ask GitHub</button></form>
+        <div class="answer" id="answer">
+          <h2 id="said" role="status"></h2>
+          <div id="view"></div>
+          <details id="rawbox" hidden><summary>What the AI gets to read</summary><pre id="raw" tabindex="0"></pre></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap why note" aria-labelledby="own-h">
+    <h2 id="own-h">With your own account it sees more</h2>
+    <div>
+      <p>This page asks GitHub without logging in. It sees public projects only, and GitHub limits how often you can ask in an hour.</p>
+      <p>The real server runs on your computer with your own key. An assistant like Claude Desktop then picks the tool itself and can also read your private projects. None of the six can change anything.</p>
+      <p><a href="https://github.com/AbdulMuhaiminKhan/github-mcp#readme">Set it up with your own GitHub account</a></p>
+    </div>
+  </section>
+
+  <section class="wrap intro" aria-labelledby="labels-h">
+    <h2 id="labels-h">Same tools, better labels</h2>
+    <p class="lead">When I gave the tools to a small AI model, it kept misusing them. So I rewrote what their labels say.</p>
+  </section>
+
   <section class="bench" aria-label="Try the benchmark">
     <div class="wrap">
       <div class="controls">
@@ -62,7 +90,6 @@
       <p>Longer labels mean more for the model to read: about 1,530 tokens for each question, up from 610.</p>
       <p>Three questions still go wrong. The model wants to sort by stars, filter for merged pull requests, or list closed issues with the tool for open ones. Those options don’t exist, so the tools need to change there, and no label will help.</p>
       <p>The model is Qwen 2.5 with 7 billion parameters, running on my laptop. The two GitHub projects it searched are made up, so I know every right answer.</p>
-      <p><a href="https://github.com/AbdulMuhaiminKhan/github-mcp#readme">Set it up with your own GitHub account</a></p>
     </div>
   </section>
 </main>
@@ -70,5 +97,6 @@
 <footer class="wrap"><p>Made by <a href="https://abdulmuhaiminkhan.github.io/portfolio/">Abdul Muhaimin Khan</a> in Berlin.</p></footer>
 <script src="data.js"></script>
 <script src="page.js"></script>
+<script type="module" src="live.js"></script>
 </body>
 </html>
